@@ -8,7 +8,7 @@ services:
       - jogetdata:/opt/joget/wflow
   joget:
     container_name: jogetapp
-    image: ${JOGET_IMAGE:-jogetworkflow/joget-community}:${JOGET_VERSION:-9.0-SNAPSHOT}
+    image: ${JOGET_IMAGE:-jogetworkflow/joget-community}:${JOGET_VERSION:-9.2-SNAPSHOT}
     restart: unless-stopped
     ports:
       - ${JOGET_PORT:-8080}:8080
