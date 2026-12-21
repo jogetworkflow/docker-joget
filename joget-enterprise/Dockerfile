@@ -9,7 +9,7 @@ ADD ${JOGET_VERSION}.tar.gz /opt/
 
 # unzip war, move files and delete unused files
 # the installer's AspectJ weaver jar keeps its versioned name; aspectjweaver.jar links to it so
-# CATALINA_OPTS does not depend on the AspectJ version the installer ships
+# JAVA_OPTS does not depend on the AspectJ version the installer ships
 RUN mv /opt/${JOGET_VERSION} /opt/joget && \
     mv /opt/joget/apache-tomcat-* /opt/joget/apache-tomcat && \
     mkdir /opt/joget/apache-tomcat/webapps/jw && cd /opt/joget/apache-tomcat/webapps/jw && \
@@ -44,11 +44,8 @@ ENV MYSQL_DATABASE jwdb
 ENV MYSQL_USER root
 ENV MYSQL_PASSWORD root
 
-# set java opts & catalina opts
-# JAVA_OPTS: -D properties and --add-opens, used by every command including stop.
-# CATALINA_OPTS: -Xmx, -XX, -javaagent and debug options, used only to run Tomcat.
-ENV JAVA_OPTS -Dwflow.home=${WFLOW_HOME} --add-opens=java.base/java.nio=ALL-UNNAMED
-ENV CATALINA_OPTS -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=70 -javaagent:${LIB_HOME}/${ASPECTJ_VERSION}.jar -javaagent:${LIB_HOME}/glowroot/glowroot.jar
+# set java opts
+ENV JAVA_OPTS -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=70 -Dwflow.home=${WFLOW_HOME} --add-opens=java.base/java.nio=ALL-UNNAMED -javaagent:${LIB_HOME}/${ASPECTJ_VERSION}.jar -javaagent:${LIB_HOME}/glowroot/glowroot.jar
 
 # copy joget directory
 COPY --from=build /opt/joget /opt/joget
